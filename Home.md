@@ -1,1 +1,1 @@
-Welcome to the modern-uploader wiki!
+Not sure what this is? Read about the project [[goals|Goals]].
