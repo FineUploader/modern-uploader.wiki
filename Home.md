@@ -1,1 +1,1 @@
-Not sure what this is? Read about the project [[goals|Goals]] and the [[initial design document|Core-library,-plug-in-API,-and-structure-of-some-initial-internally-developed-plug-ins]].
+Not sure what this is? Read the project [[goals|Goals]] and the [[initial design document|Core-library,-plug-in-API,-and-structure-of-some-initial-internally-developed-plug-ins]].
