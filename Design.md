@@ -8,8 +8,8 @@ The core library will provide the most basic low-level API methods and events. C
 - `remove`: Delete/remove one or more items.
 - `get`: Retrieve a specific non-removed item.
 - `getData`: Retrieve metadata for one or more items.
-- `reset`: Reset the library to its original pristine state.
 - `updateData`: Update data for one or more items.
+- `reset`: Reset the library to its original pristine state.
 
 ## Events
 - `onAdd`: Triggered before one or more items are added. Items added at once via the `add` method are groups together in one event.
