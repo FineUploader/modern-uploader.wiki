@@ -23,6 +23,15 @@ The core library will provide the most basic low-level API methods and events. M
 - `updateMetadata`: Triggered before one or more items' metadata are updated.
 - `updatedMetadata`: Triggered after one or more items` metadata are updated.
 
+### The `Event` object
+Each registered event handler will be passed an `Event` object with the following properties:
+- `type` (read-only): The event name.
+- `phase` (read-only): "capturing" or "bubbling".
+- `cancelled` (read-only): `true` or `false`.
+- `returnValue` (read-only): Data returned by previous handlers.
+- `parameters`: Data set by previous handlers during the capturing phase.
+
+Handlers may return `false` to cancel the event, `null` or `undefined` to ignore the event, data needed by other plug-ins via an `Object`, or a `Promise` that will cancel the event on `reject` or provide a return value on `resolve`.
 
 # Extending the Core Library With Plug-ins
 As you can see by the list below, most of the features present in Fine Uploader will be implemented as Modern Uploader plug-ins. This dogfooding will not only strengthen Modern Uploader's plug-in architecture, but will also provide a great number of examples for 3rd-party Modern Uploader plug-in developers. Developing a custom plug-in to suit your application's specific uploading needs will be as easy as possible.
