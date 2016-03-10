@@ -10,16 +10,18 @@ The core library will provide the most basic low-level API methods and events. M
 - `getData`: Retrieve metadata for one or more items.
 - `updateData`: Update data for one or more items.
 - `reset`: Reset the library to its original pristine state.
+- `on`: Register an event listener.
+
 
 ## Events
-- `onAdd`: Triggered before one or more items are added. Items added at once via the `add` method are groups together in one event.
-- `onAdded`: Triggered after one or more items are successfully added. Items added at once via the `add` method are groups together in one event.
-- `onRemove`: Triggered before one or more items are removed.
-- `onRemoved`: Triggered after one or more items are successfully removed.
-- `onReset`: Triggered before the library is reset.
-- `onAfterReset`: Triggered after the library is successfully reset. 
-- `onUpdateMetadata`: Triggered before one or more items' metadata are updated.
-- `onUpdatedMetadata`: Triggered after one or more items` metadata are updated.
+- `add`: Triggered before one or more items are added. Items added at once via the `add` method are groups together in one event.
+- `added`: Triggered after one or more items are successfully added. Items added at once via the `add` method are groups together in one event.
+- `remove`: Triggered before one or more items are removed.
+- `removed`: Triggered after one or more items are successfully removed.
+- `reset`: Triggered before the library is reset.
+- `afterReset`: Triggered after the library is successfully reset. 
+- `updateMetadata`: Triggered before one or more items' metadata are updated.
+- `updatedMetadata`: Triggered after one or more items` metadata are updated.
 
 
 # Extending the Core Library With Plug-ins
