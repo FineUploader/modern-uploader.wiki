@@ -3,7 +3,7 @@ Modern Uploader will be composed of two pieces: the core uploader, and a variabl
 # Core Library
 The core library will provide the most basic low-level API methods and events. Most configuration will be provided by plug-ins by observing events and returning an object with appropriate configuration properties. Where appropriate, other configuration will be provided via the API. All events will accept promissory return values so that asynchronous tasks may be used to respond. An event can be cancelled by returning `false` or rejecting a returned `Promise`. 
 
-## API
+## Methods
 - `add`: Allow one or more `File` or `Blob` objects.
 - `remove`: Delete/remove one or more items.
 - `get`: Retrieve a specific non-removed item.
@@ -20,8 +20,8 @@ The core library will provide the most basic low-level API methods and events. M
 - `removed`: Triggered after one or more items are successfully removed.
 - `reset`: Triggered before the library is reset.
 - `afterReset`: Triggered after the library is successfully reset. 
-- `updateMetadata`: Triggered before one or more items' metadata are updated.
-- `updatedMetadata`: Triggered after one or more items` metadata are updated.
+- `updateData`: Triggered before data associated with one or more items metadata has been updated.
+- `updatedData`: Triggered after data associated with one or more items has been updated.
 
 ### The `Event` object
 Each registered event handler will be passed an `Event` object with the following properties:
@@ -44,7 +44,24 @@ Each plug-in that receives an event in this bubbling phase can influence the ret
 While custom plug-ins can be developed for Modern Uploader (and this will be strongly encouraged), a set of critical internally-developed and maintained plug-ins will accompany the core library. Each of these "base" plug-ins will focus on a specific feature.
 
 ## Uploader
-TODO
+The uploader plug-in will be responsible for sending one or more `File` or `Blob` objects to a specific endpoint or endpoints. It exposes an API and a set of events that facilitates uploading items that have already been submitted to the core library.
+
+### Methods
+- `cancel`: Stop a file that is in progress or waiting to be uploaded.
+- `cancelAll`: Prevent all files from being uploaded.
+- `queue`: Adds an item to the upload queue. Once an available connection is free, a request will be sent to the appropriate endpoint. A failed item may be re-queued for a new upload attempt using this method.
+
+### Events
+- `add`: This core event is observed by the upload plug-in so that it can receive useful per-item configuration returned from other plug-ins observing this event regarding an added file. Expected configuration includes a boolean indicating if this item should be immediately queued or not. 
+- `progress`: Triggered periodically as an item is uploading.
+- `upload`: Triggered before an upload request is sent. A configuration object containing the destination endpoint, custom headers, the desired request method, custom request parameters, the parameter name for the file itself and a boolean indicating whether this will be multipart encoded or not is expected from an event handler.
+- `uploading`: Triggered just after an upload request has been sent.
+- `uploadSuccess`: Triggered when an upload request completes favorably.
+- `uploadFailure`: Triggered when an upload request has failed.
+- `cancel`: Triggered before an item is cancelled.
+- `canceled`: Triggered after an item has been cancelled.
+- `queue`: Triggered before an item is added to the uploads queue.
+- `queued` Triggered after an item is added to the uploads queue.
 
 ## File input support
 TODO
