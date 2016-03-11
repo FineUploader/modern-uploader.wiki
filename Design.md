@@ -14,8 +14,10 @@ The core library will provide the most basic low-level API methods and events. M
 
 
 ## Events
+- `addGroup`: Triggered before an entire group of items are added. This is fired the individual `add` events,  and will only be triggered when more than one item is submitted to the library via the `add` method at once.
 - `add`: Triggered before one or more items are added. Items added at once via the `add` method are groups together in one event.
 - `added`: Triggered after one or more items are successfully added. Items added at once via the `add` method are groups together in one event.
+- `addedGroup`: Triggered after a group of items are successfully added. This will only be triggered when more than one item is submitted to the library via the `add` method at once.
 - `remove`: Triggered before one or more items are removed.
 - `removed`: Triggered after one or more items are successfully removed.
 - `reset`: Triggered before the library is reset.
