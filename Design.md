@@ -1,7 +1,7 @@
 Modern Uploader will be composed of two pieces: the core uploader, and a variable number of modular plug-ins (both custom and internally developed) that provide functionality above and beyond the core library. Among the core library and other plug-in modules, the library will be entirely controlled by an extensible API and/or and extensible events system. The core library will provide some events and methods. Plug-ins can extend or override core events and methods, and even events and methods provided by lower-level plug-ins. 
 
 # Core Library
-The core library will provide the most basic low-level API methods and events. Most configuration will be provided by plug-ins by observing events and returning an object with appropriate configuration properties. Where appropriate, other configuration will be provided via the API. All events will accept promissory return values so that asynchronous tasks may be used to respond. An event can be cancelled by returning `false` or rejecting a returned `Promise`. 
+The core library will provide the most basic low-level API methods and events. Configuration will be provided by plug-ins by observing events and returning an object with appropriate configuration properties. All events will accept promissory return values so that asynchronous tasks may be used to respond. An event can be cancelled by returning `false` or rejecting a returned `Promise`. 
 
 ## Methods
 - `add`: Allow one or more objects. The type of object is not important to the core library. Other modules will focus on handling one or more specific types of objects.
@@ -42,6 +42,8 @@ As you can see by the list below, most of the features present in Fine Uploader 
 Plug-ins will depend on and use the core API and events to accomplish more complex high-level tasks. In order to do this, plug-ins will usually add to or override these methods and events as well. Plug-ins will be registered in a specific order. Events will flow through these plug-ins, starting with the core library (or the plug-in that created the event). Any plug-in can cancel the operation associated with an event or mutate the data passed to subsequent plug-ins. Once an event has reached the last plug-in, it will then flow back up until it reaches the plug-in that triggered the event (or the core library, if no plug-in triggered the event). 
 
 Each plug-in that receives an event in this bubbling phase can influence the return value passed to previous/lower-level plug-ins or cancel the operation associated with the event. Whether the event is flowing down or up, each plug-in will be able to determine if the event has been cancelled before taking further action to influence the parameters passed to the subsequent plug-in (capturing phase) or return value passed to the previous plug-in (bubbling phase).
+
+Configuration will be provided as a response to events. Initial one-time configuration is to be provided by responding to the plug-in's `moduleLoaded` event, and dynamic configuration will be returned in response to other more specific events.
 
 # Initial Plug-ins
 While custom plug-ins can be developed for Modern Uploader (and this will be strongly encouraged), a set of critical internally-developed and maintained plug-ins will accompany the core library. Each of these "base" plug-ins will focus on a specific feature.
