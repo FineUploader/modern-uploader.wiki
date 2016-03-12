@@ -6,7 +6,7 @@
 
 4. **Less clutter and complexity surrounding the build system.** Instead of using grunt, or gulp, the plan is to keep the build _simple_ and rely on npm alone as much as possible. The build for Fine Uploader is horribly complex. By using Webpack and ES6 modules, perhaps we can make the next generation file uploader easier to organize and build.
 
-5. **Removal of jQuery, but not ruling out other 3rd-party dependencies** as long as they are essential and focused. One of the goals of Fine Uploader was to avoid dependencies at all costs. I still believe it is _very_ important to be discerning about 3rd-party dependencies, but I don't want that to limit the library in any way or force us to unnecessarily reinvent the wheel.
+5. **Removal of jQuery, but not ruling out other 3rd-party dependencies** as long as they are essential and focused. One of the goals of Fine Uploader was to avoid dependencies at all costs. I still believe it is _very_ important to be discerning about 3rd-party dependencies, but I don't want that to limit the library in any way or force us to unnecessarily reinvent the wheel. Any 3rd-party dependencies would likely be limited to use in plug-ins. I'd like to keep the core library dependency free, if possible.
 
 6. **Maintain existing Fine Uploader feature set**, less any features that are not widely used or considered to be "important" or "game changing". 
 
