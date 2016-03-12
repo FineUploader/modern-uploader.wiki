@@ -1,1 +1,1 @@
-Not sure what this is? Read the project [[goals|Goals]] and the [[initial design document|Design]].
+Not sure what this is? Read the project [[goals|Goals]] and the [[design document|Design]].
