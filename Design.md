@@ -1,10 +1,10 @@
-Modern Uploader will be composed of two pieces: the core uploader, and a variable number of plug-ins (both custom and internally developed) that provide functionality above and beyond the core library. Among the core library and plug-ins, the library will be entirely controlled by an extensible API and/or and extensible events system. The core library will provide some events and methods. Plug-ins can extend or override core events and methods, and even events and methods provided by lower-level plug-ins. 
+Modern Uploader will be composed of two pieces: the core uploader, and a variable number of modular plug-ins (both custom and internally developed) that provide functionality above and beyond the core library. Among the core library and other plug-in modules, the library will be entirely controlled by an extensible API and/or and extensible events system. The core library will provide some events and methods. Plug-ins can extend or override core events and methods, and even events and methods provided by lower-level plug-ins. 
 
 # Core Library
 The core library will provide the most basic low-level API methods and events. Most configuration will be provided by plug-ins by observing events and returning an object with appropriate configuration properties. Where appropriate, other configuration will be provided via the API. All events will accept promissory return values so that asynchronous tasks may be used to respond. An event can be cancelled by returning `false` or rejecting a returned `Promise`. 
 
 ## Methods
-- `add`: Allow one or more `File` or `Blob` objects.
+- `add`: Allow one or more objects. The type of object is not important to the core library. Other modules will focus on handling one or more specific types of objects.
 - `remove`: Delete/remove one or more items.
 - `get`: Retrieve a specific non-removed item.
 - `getData`: Retrieve metadata for one or more items.
@@ -24,6 +24,7 @@ The core library will provide the most basic low-level API methods and events. M
 - `afterReset`: Triggered after the library is successfully reset. 
 - `updateData`: Triggered before data associated with one or more items metadata has been updated.
 - `updatedData`: Triggered after data associated with one or more items has been updated.
+- `moduleLoaded`: Triggered when each plug-in/module (including the core library) is ready to be used. Any one-time configuration items specific to each module can be returned in response to that module's `moduleLoaded` event. Modules will be responsible for broadcasting their own `moduleLoaded` event. 
 
 ### The `Event` object
 Each registered event handler will be passed an `Event` object with the following properties:
@@ -52,9 +53,11 @@ The uploader plug-in will be responsible for sending one or more `File` or `Blob
 - `cancel`: Stop a file that is in progress or waiting to be uploaded.
 - `cancelAll`: Prevent all files from being uploaded.
 - `queue`: Adds an item to the upload queue. Once an available connection is free, a request will be sent to the appropriate endpoint. A failed item may be re-queued for a new upload attempt using this method.
+- `queueAll`: Adds all valid items to the upload queue. Once an available connection is free, a request will be sent to the appropriate endpoint for each item. A failed item may be re-queued for a new upload attempt using this method.
 
 ### Events
 - `add`: This core event is observed by the upload plug-in so that it can receive useful per-item configuration returned from other plug-ins observing this event regarding an added file. Expected configuration includes a boolean indicating if this item should be immediately queued or not. 
+- `moduleLoaded`: This core event is triggered by the upload plug-in when it is ready. The maximum allowable number of concurrent HTTP requests (the `maxRequests` option) can be returned by an observer.
 - `progress`: Triggered periodically as an item is uploading.
 - `upload`: Triggered before an upload request is sent. A configuration object containing the destination endpoint, custom headers, the desired request method, custom request parameters, the parameter name for the file itself and a boolean indicating whether this will be multipart encoded or not is expected from an event handler.
 - `uploading`: Triggered just after an upload request has been sent.
