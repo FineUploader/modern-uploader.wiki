@@ -1,9 +1,10 @@
-Modern Uploader will be composed of two pieces: the core uploader, and a variable number of modular plug-ins (both custom and internally developed) that provide functionality above and beyond the core library. Among the core library and other plug-in modules, the library will be entirely controlled by an extensible API and/or and extensible events system. The core library will provide some events and methods. Plug-ins can extend or override core events and methods, and even events and methods provided by lower-level plug-ins. 
+Modern Uploader will be composed of two pieces: the core uploader, and a variable number of modular plugins (both custom and internally developed) that provide functionality above and beyond the core library. Among the core library and other plugin modules, the library will be entirely controlled by an extensible API and/or and extensible events system. The core library will provide some events and methods. Plugins can extend or override core events and methods, and even events and methods provided by lower-level plugins. 
 
 # Core Library
-The core library will provide the most basic low-level API methods and events. Configuration will be provided by plug-ins by observing events and returning an object with appropriate configuration properties. All events will accept promissory return values so that asynchronous tasks may be used to respond. An event can be cancelled by returning `false` or rejecting a returned `Promise`. 
+The core library will provide the most basic low-level API methods and events. Configuration will be provided by plugins by observing events and returning an object with appropriate configuration properties. All events will accept promissory return values so that asynchronous tasks may be used to respond. An event can be cancelled by returning `false` or rejecting a returned `Promise`. 
 
 ## Methods
+- A constructor function will accept an array of plugins to load. The order of these plugins is important, as it will dictate the order in which they are loaded.
 - `add`: Allow one or more objects. The type of object is not important to the core library. Other modules will focus on handling one or more specific types of objects.
 - `remove`: Delete/remove one or more items.
 - `get`: Retrieve a specific non-removed item.
@@ -24,7 +25,7 @@ The core library will provide the most basic low-level API methods and events. C
 - `afterReset`: Triggered after the library is successfully reset. 
 - `updateData`: Triggered before data associated with one or more items metadata has been updated.
 - `updatedData`: Triggered after data associated with one or more items has been updated.
-- `moduleLoaded`: Triggered when each plug-in/module (including the core library) is ready to be used. Any one-time configuration items specific to each module can be returned in response to that module's `moduleLoaded` event. Modules will be responsible for broadcasting their own `moduleLoaded` event. 
+- `allModulesLoaded`: Triggered when all plugins/modules (including the core library) are ready to be used. Any one-time configuration items specific to each module can be returned in response to this event. Configuration should be contained in a single object, and per-plugin configuration should be namespaced under a property that matches that plugin's name.
 
 ### The `Event` object
 Each registered event handler will be passed an `Event` object with the following properties:
@@ -34,22 +35,33 @@ Each registered event handler will be passed an `Event` object with the followin
 - `returnValue` (read-only): Data returned by previous handlers.
 - `parameters`: Data set by previous handlers during the capturing phase.
 
-Handlers may return `false` to cancel the event, `null` or `undefined` to ignore the event, data needed by other plug-ins via an `Object`, or a `Promise` that will cancel the event on `reject` or provide a return value on `resolve`.
+Handlers may return `false` to cancel the event, `null` or `undefined` to ignore the event, data needed by other plugins via an `Object`, or a `Promise` that will cancel the event on `reject` or provide a return value on `resolve`.
 
-# Extending the Core Library With Plug-ins
-As you can see by the list below, most of the features present in Fine Uploader will be implemented as Modern Uploader plug-ins. This dogfooding will not only strengthen Modern Uploader's plug-in architecture, but will also provide a great number of examples for 3rd-party Modern Uploader plug-in developers. Developing a custom plug-in to suit your application's specific uploading needs will be as easy as possible.
+# Extending the Core Library With Plugins
+As you can see by the list below, most of the features present in Fine Uploader will be implemented as Modern Uploader plugins. This dogfooding will not only strengthen Modern Uploader's plugin architecture, but will also provide a great number of examples for 3rd-party Modern Uploader plugin developers. Developing a custom plug-in to suit your application's specific uploading needs will be as easy as possible.
 
-Plug-ins will depend on and use the core API and events to accomplish more complex high-level tasks. In order to do this, plug-ins will usually add to or override these methods and events as well. Plug-ins will be registered in a specific order. Events will flow through these plug-ins, starting with the core library (or the plug-in that created the event). Any plug-in can cancel the operation associated with an event or mutate the data passed to subsequent plug-ins. Once an event has reached the last plug-in, it will then flow back up until it reaches the plug-in that triggered the event (or the core library, if no plug-in triggered the event). 
+Plugins will depend on and use the core API and events to accomplish more complex high-level tasks. In order to do this, plugins will usually add to or override these methods and events as well. Plugins will be registered in a specific order. Events will flow through these plugins, starting with the core library (or the plugin that created the event). Any plugin can cancel the operation associated with an event or mutate the data passed to subsequent plugins. Once an event has reached the last plugin, it will then flow back up until it reaches the plugin that triggered the event (or the core library, if no plugin triggered the event). 
 
-Each plug-in that receives an event in this bubbling phase can influence the return value passed to previous/lower-level plug-ins or cancel the operation associated with the event. Whether the event is flowing down or up, each plug-in will be able to determine if the event has been cancelled before taking further action to influence the parameters passed to the subsequent plug-in (capturing phase) or return value passed to the previous plug-in (bubbling phase).
+Each plugin that receives an event in this bubbling phase can influence the return value passed to previous/lower-level plugins or cancel the operation associated with the event. Whether the event is flowing down or up, each plugin will be able to determine if the event has been cancelled before taking further action to influence the parameters passed to the subsequent plugin (capturing phase) or return value passed to the previous plugin (bubbling phase).
 
-Configuration will be provided as a response to events. Initial one-time configuration is to be provided by responding to the plug-in's `moduleLoaded` event, and dynamic configuration will be returned in response to other more specific events.
+Configuration will be provided as a response to events. Initial one-time configuration is to be provided by responding to the plugin's `moduleLoaded` event, and dynamic configuration will be returned in response to other more specific events.
 
-# Initial Plug-ins
-While custom plug-ins can be developed for Modern Uploader (and this will be strongly encouraged), a set of critical internally-developed and maintained plug-ins will accompany the core library. Each of these "base" plug-ins will focus on a specific feature.
+## Plugin Interface
+All plugins must meet the specifications outlined in this section.
+
+### Methods
+- Each plugin must support a constructor function, such that an instance of the plugin can be created by called `new SomePlugin()`.
+- `load`: Called by the core module to initialize the plugin. Plugin may return nothing (`undefined`/`null`) to indicate success, or `false` to indicate failure. A `Promise` may also be returned.
+
+### Properties
+- `name`: Plugin name.
+- `version`: Plugin version.
+
+# Initial Plugins
+While custom plugins can be developed for Modern Uploader (and this will be strongly encouraged), a set of critical internally-developed and maintained plugins will accompany the core library. Each of these "base" plugins will focus on a specific feature.
 
 ## Uploader
-The uploader plug-in will be responsible for sending one or more `File` or `Blob` objects to a specific endpoint or endpoints. It exposes an API and a set of events that facilitates uploading items that have already been submitted to the core library.
+The uploader plugin will be responsible for sending one or more `File` or `Blob` objects to a specific endpoint or endpoints. It exposes an API and a set of events that facilitates uploading items that have already been submitted to the core library.
 
 ### Methods
 - `cancel`: Stop a file that is in progress or waiting to be uploaded.
@@ -58,8 +70,8 @@ The uploader plug-in will be responsible for sending one or more `File` or `Blob
 - `queueAll`: Adds all valid items to the upload queue. Once an available connection is free, a request will be sent to the appropriate endpoint for each item. A failed item may be re-queued for a new upload attempt using this method.
 
 ### Events
-- `add`: This core event is observed by the upload plug-in so that it can receive useful per-item configuration returned from other plug-ins observing this event regarding an added file. Expected configuration includes a boolean indicating if this item should be immediately queued or not. 
-- `moduleLoaded`: This core event is triggered by the upload plug-in when it is ready. The maximum allowable number of concurrent HTTP requests (the `maxRequests` option) can be returned by an observer.
+- `add`: This core event is observed by the upload plugin so that it can receive useful per-item configuration returned from other plugins observing this event regarding an added file. Expected configuration includes a boolean indicating if this item should be immediately queued or not. 
+- `moduleLoaded`: This core event is triggered by the upload plugin when it is ready. The maximum allowable number of concurrent HTTP requests (the `maxRequests` option) can be returned by an observer.
 - `progress`: Triggered periodically as an item is uploading.
 - `upload`: Triggered before an upload request is sent. A configuration object containing the destination endpoint, custom headers, the desired request method, custom request parameters, the parameter name for the file itself and a boolean indicating whether this will be multipart encoded or not is expected from an event handler.
 - `uploading`: Triggered just after an upload request has been sent.
@@ -69,6 +81,9 @@ The uploader plug-in will be responsible for sending one or more `File` or `Blob
 - `canceled`: Triggered after an item has been cancelled.
 - `queue`: Triggered before an item is added to the uploads queue.
 - `queued` Triggered after an item is added to the uploads queue.
+
+## Message logger
+TODO
 
 ## File input support
 TODO
