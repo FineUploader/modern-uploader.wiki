@@ -54,6 +54,7 @@ All plugins must meet the specifications outlined in this section.
 - `load`: Called by the core module to initialize the plugin. Plugin may return nothing (`undefined`/`null`) to indicate success, or `false` to indicate failure. A `Promise` may also be returned.
 
 ### Properties
+These should probably be implemented as [getter functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get) to ensure they are constant.
 - `name`: Plugin name.
 - `version`: Plugin version.
 
