@@ -72,7 +72,6 @@ The uploader plugin will be responsible for sending one or more `File` or `Blob`
 
 ### Events
 - `add`: This core event is observed by the upload plugin so that it can receive useful per-item configuration returned from other plugins observing this event regarding an added file. Expected configuration includes a boolean indicating if this item should be immediately queued or not. 
-- `moduleLoaded`: This core event is triggered by the upload plugin when it is ready. The maximum allowable number of concurrent HTTP requests (the `maxRequests` option) can be returned by an observer.
 - `progress`: Triggered periodically as an item is uploading.
 - `upload`: Triggered before an upload request is sent. A configuration object containing the destination endpoint, custom headers, the desired request method, custom request parameters, the parameter name for the file itself and a boolean indicating whether this will be multipart encoded or not is expected from an event handler.
 - `uploading`: Triggered just after an upload request has been sent.
@@ -83,8 +82,41 @@ The uploader plugin will be responsible for sending one or more `File` or `Blob`
 - `queue`: Triggered before an item is added to the uploads queue.
 - `queued` Triggered after an item is added to the uploads queue.
 
+### One-time configuration
+```javascript
+uploader: {
+   maxRequests: 3
+}
+```
+
+The maximum allowable number of concurrent HTTP requests (the `maxRequests` option) can be supplied as configuration to this plug-in by an `allModulesLoaded` event observer. The default value is described above.
+
 ## Message logger
-TODO
+
+The logger plug-in establishes a base set of message logging behaviors. This plug-in (like all other plug-ins) can be overridden or extended by another logging plug-in if desired. It simply delegates to the `console` object for all logging needs when the `log` method is called by another active plug-in. A plug-in that extends the behavior of this logger plug-in may, for example, send all error log messages to some server for further processing. 
+
+The message logger plug-in supports the following levels, ordered by severity:
+1. debug
+2. info
+3. warn
+4. error 
+
+### Methods
+`log`: Logs a message to the browser console. The `console` method called depends on the type of message. For example, an `error` message is logged using `console.error` (if available, otherwise `console.log` with an '[ERROR]' prefix on the message text). 
+
+### Events
+no events
+
+### One-time configuration
+```javascript
+logger: {
+   timestamp: true,
+   minimumLevel: 'info', // null to disable logging entirely
+   pluginInfo: true // include information about the associated plug-in in the message
+}
+```
+
+The a number of options can be supplied as configuration to this plug-in by an `allModulesLoaded` event observer. The default values are described above.
 
 ## File input support
 TODO
