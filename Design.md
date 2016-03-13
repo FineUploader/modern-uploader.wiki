@@ -96,6 +96,7 @@ The maximum allowable number of concurrent HTTP requests (the `maxRequests` opti
 The logger plug-in establishes a base set of message logging behaviors. This plug-in (like all other plug-ins) can be overridden or extended by another logging plug-in if desired. It simply delegates to the `console` object for all logging needs when the `log` method is called by another active plug-in. A plug-in that extends the behavior of this logger plug-in may, for example, send all error log messages to some server for further processing. 
 
 The message logger plug-in supports the following levels, ordered by severity:
+
 1. debug
 2. info
 3. warn
