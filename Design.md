@@ -11,7 +11,8 @@ The core library will provide the most basic low-level API methods and events. C
 - `getData`: Retrieve metadata for one or more items.
 - `updateData`: Update data for one or more items.
 - `reset`: Reset the library to its original pristine state.
-- `on`: Register an event listener.
+- `on`: Register a listener for a specific event.
+- `onAll`: Register a listener for all events.
 
 
 ## Events
@@ -111,9 +112,10 @@ no events
 ### One-time configuration
 ```javascript
 logger: {
-   timestamp: true,
+   logAllEvents: false, // true to log all triggered events at debug level
    minimumLevel: 'info', // null to disable logging entirely
-   pluginInfo: true // include information about the associated plug-in in the message
+   pluginInfo: true, // include information about the associated plug-in in the message
+   timestamp: true
 }
 ```
 
