@@ -147,7 +147,16 @@ Accepts an element which is then monitored for dropped files. Multiple elements 
 none
 
 ## Paste to upload support
-TODO
+Accepts an element which is then monitored for pasted files. Multiple elements can be monitored - 1 per API call. 
+
+### Methods
+- `watchForPastedFiles`: Accepts an HTML element to monitor for paste events. Each pasted file is added to the uploader. Groups are respected as well.
+
+### Events
+- `filePasted`: Triggered when a file is pasted into one of the watched elements.
+
+### One-time configuration
+none
 
 ## Upload `<canvas>`
 TODO
