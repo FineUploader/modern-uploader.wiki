@@ -62,7 +62,7 @@ These should probably be implemented as [getter functions](https://developer.moz
 # Initial Plugins
 While custom plugins can be developed for Modern Uploader (and this will be strongly encouraged), a set of critical internally-developed and maintained plugins will accompany the core library. Each of these "base" plugins will focus on a specific feature.
 
-## Uploader
+## Base Uploader
 The uploader plugin will be responsible for sending one or more `File` or `Blob` objects to a specific endpoint or endpoints. It exposes an API and a set of events that facilitates uploading items that have already been submitted to the core library.
 
 ### Methods
@@ -107,7 +107,7 @@ The message logger plug-in supports the following levels, ordered by severity:
 `log`: Logs a message to the browser console. The `console` method called depends on the type of message. For example, an `error` message is logged using `console.error` (if available, otherwise `console.log` with an '[ERROR]' prefix on the message text). 
 
 ### Events
-no events
+none
 
 ### One-time configuration
 ```javascript
@@ -122,7 +122,16 @@ logger: {
 The a number of options can be supplied as configuration to this plug-in by an `allModulesLoaded` event observer. The default values are described above.
 
 ## File input support
-TODO
+In order for users to select one or more files via a file chooser dialog, an `<input type="file">` _must_ be used. When this element is selected, the OS-specific dialog will open and the files selected by the user will be added to the instance of the library. This initial module will provide an API for creating file input elements that are wrapped such that they can be easily styled. A number of options/attributes can be specified on each individual file input to control behaviors such as multiple file selection. Furthermore, these file inputs will be monitored for changes. When one or more files are selected, they will be added using the core `add` method. 
+
+### Methods
+- `createFileInput`: This will return an `<input type="file">` element. It can be optionally modified (by passing a boolean parameter) and made invisible such that it can be easily styled with a wrapper element. Other attributes to be attached to the file input may also be passed in as properties in a JavaScript object. Boolean attributes must be paired with a boolean value. When one or more files are selected, they will be passed to the associated uploader instance.
+
+### Events
+none
+
+### One-time configuration
+none
 
 ## Dropped file support
 TODO
