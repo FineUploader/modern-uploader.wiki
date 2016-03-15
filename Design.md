@@ -172,7 +172,16 @@ none
 none
 
 ## Upload `ArrayBuffer`
-TODO
+This is yet another passive module (similar to the logger and `<canvas>` modules) that converts added `ArrayBuffer` objects to `Blob` objects when they are passed into the core `add` method. It does this by returning the converted `Blob` when it detects that the added item is an `ArrayBuffer`.
+
+### Methods
+none
+
+### Events
+none
+
+### One-time Configuration
+none
 
 ## Scaled image uploader
 TODO
