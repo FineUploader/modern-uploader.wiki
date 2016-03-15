@@ -65,6 +65,8 @@ While custom plugins can be developed for Modern Uploader (and this will be stro
 ## Base Uploader
 The uploader plugin will be responsible for sending one or more `File` or `Blob` objects to a specific endpoint or endpoints. It exposes an API and a set of events that facilitates uploading items that have already been submitted to the core library.
 
+The core `add` event is observed by the upload plugin so that it can receive useful per-item configuration returned from other plugins observing this event regarding an added file. It can also react to items added by queuing them immediately, if desired. Expected configuration includes a boolean indicating if this item should be immediately queued or not. 
+
 ### Methods
 - `cancel`: Stop a file that is in progress or waiting to be uploaded.
 - `cancelAll`: Prevent all files from being uploaded.
@@ -72,7 +74,6 @@ The uploader plugin will be responsible for sending one or more `File` or `Blob`
 - `queueAll`: Adds all valid items to the upload queue. Once an available connection is free, a request will be sent to the appropriate endpoint for each item. A failed item may be re-queued for a new upload attempt using this method.
 
 ### Events
-- `add`: This core event is observed by the upload plugin so that it can receive useful per-item configuration returned from other plugins observing this event regarding an added file. Expected configuration includes a boolean indicating if this item should be immediately queued or not. 
 - `progress`: Triggered periodically as an item is uploading.
 - `upload`: Triggered before an upload request is sent. A configuration object containing the destination endpoint, custom headers, the desired request method, custom request parameters, the parameter name for the file itself and a boolean indicating whether this will be multipart encoded or not is expected from an event handler.
 - `uploading`: Triggered just after an upload request has been sent.
@@ -159,7 +160,16 @@ Accepts an element which is then monitored for pasted files. Multiple elements c
 none
 
 ## Upload `<canvas>`
-TODO
+This is a passive module that converts added `<canvas>` elements to `Blob` objects when they are passed into the core `add` method. It does this by returning the converted `Blob` when it detects that the added item is a `<canvas>` element.
+
+### Methods
+none
+
+### Events
+none
+
+### One-time Configuration
+none
 
 ## Upload `ArrayBuffer`
 TODO
