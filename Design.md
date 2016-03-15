@@ -93,7 +93,7 @@ uploader: {
 The maximum allowable number of concurrent HTTP requests (the `maxRequests` option) can be supplied as configuration to this plug-in by an `allModulesLoaded` event observer. The default value is described above.
 
 ## Message logger
-The logger plug-in establishes a base set of message logging behaviors. This plug-in (like all other plug-ins) can be overridden or extended by another logging plug-in if desired. It simply delegates to the `console` object for all logging needs when the `log` method is called by another active plug-in. A plug-in that extends the behavior of this logger plug-in may, for example, send all error log messages to some server for further processing. 
+The logger plug-in establishes a base set of message logging behaviors. This plug-in (like all other plug-ins) can be overridden or extended by another logging plug-in if desired. It simply delegates to the `console` object for all logging needs when a `log` event is handled (which can be triggered by any module). The `console` method called depends on the type of message. For example, an `error` message is logged using `console.error` (if available, otherwise `console.log` with an '[ERROR]' prefix on the message text). Another logging plug-in that extends or replaces this one may, for example, send all error log messages to some server for further processing by observing the same event.
 
 The message logger plug-in supports the following levels, ordered by severity:
 
@@ -103,7 +103,7 @@ The message logger plug-in supports the following levels, ordered by severity:
 4. error 
 
 ### Methods
-`log`: Logs a message to the browser console. The `console` method called depends on the type of message. For example, an `error` message is logged using `console.error` (if available, otherwise `console.log` with an '[ERROR]' prefix on the message text). 
+none
 
 ### Events
 none
