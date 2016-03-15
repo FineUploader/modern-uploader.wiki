@@ -93,7 +93,6 @@ uploader: {
 The maximum allowable number of concurrent HTTP requests (the `maxRequests` option) can be supplied as configuration to this plug-in by an `allModulesLoaded` event observer. The default value is described above.
 
 ## Message logger
-
 The logger plug-in establishes a base set of message logging behaviors. This plug-in (like all other plug-ins) can be overridden or extended by another logging plug-in if desired. It simply delegates to the `console` object for all logging needs when the `log` method is called by another active plug-in. A plug-in that extends the behavior of this logger plug-in may, for example, send all error log messages to some server for further processing. 
 
 The message logger plug-in supports the following levels, ordered by severity:
@@ -125,7 +124,7 @@ The a number of options can be supplied as configuration to this plug-in by an `
 In order for users to select one or more files via a file chooser dialog, an `<input type="file">` _must_ be used. When this element is selected, the OS-specific dialog will open and the files selected by the user will be added to the instance of the library. This initial module will provide an API for creating file input elements that are wrapped such that they can be easily styled. A number of options/attributes can be specified on each individual file input to control behaviors such as multiple file selection. Furthermore, these file inputs will be monitored for changes. When one or more files are selected, they will be added using the core `add` method. 
 
 ### Methods
-- `createFileInput`: This will return an `<input type="file">` element. It can be optionally modified (by passing a boolean parameter) and made invisible such that it can be easily styled with a wrapper element. Other attributes to be attached to the file input may also be passed in as properties in a JavaScript object. Boolean attributes must be paired with a boolean value. When one or more files are selected, they will be passed to the associated uploader instance.
+- `createFileInput`: This will return an `<input type="file">` element. It can be optionally modified (by passing a boolean parameter) and made invisible such that it can be easily styled with a wrapper element. Other attributes to be attached to the file input may also be passed in as properties in a JavaScript object. Boolean attributes must be paired with a boolean value. When one or more files are selected, they will be passed to the associated uploader instance. Groups are respected such that multiple files selected at once are all passed to `add` together.
 
 ### Events
 none
@@ -133,11 +132,19 @@ none
 ### One-time configuration
 none
 
-## Dropped file support
-TODO
+## Dropped file/folder support
+Accepts an element which is then monitored for dropped files. Multiple elements can be monitored - 1 per API call. 
 
-## Dropped folder support
-TODO
+### Methods
+- `addDropZone`: Accepts an HTML element to monitor for drop events. Optionally handles dropped folders as well (where supported). Each dropped file is added to the uploader. Groups are respected as well, like the file input module. 
+
+### Events
+- `dragOver`: Triggered when an item is dragged over one of the drop zones.
+- `dragOut`: Triggered when an item is dragged outside of one of the drop zones.
+- `dropped`: Triggered when a file, files, or folder are dropped in one of the drop zones. The zone will be specified, as well as the specific element when the drop event occurred. 
+
+### One-time configuration
+none
 
 ## Paste to upload support
 TODO
