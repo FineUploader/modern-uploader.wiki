@@ -109,7 +109,7 @@ The core `add` event is observed by the upload plugin so that it can receive use
 
 [[observed-events-base-uploader]]
 Observed Events
-^^^^^^
+^^^^^^^^^^^^^^^
 
 * `add`: Potentially queue this file or files for upload. Expected configuration includes a boolean indicating if this item or items should be immediately queued or not.
 * `cancel`: Stop a file that is in progress or waiting to be uploaded.
@@ -120,7 +120,7 @@ method.
 
 [[created-events-base-uploader]]
 Created Events
-^^^^^^
+^^^^^^^^^^^^^^
 
 * `progress`: Triggered periodically as an item is uploading.
 * `upload`: Triggered before an upload request is sent. A configuration object containing the destination endpoint, custom headers, the desired request method, custom request parameters, the parameter name for the file itself and a boolean indicating whether this will be multipart encoded or not is expected from an event handler.
@@ -160,7 +160,7 @@ The message logger plug-in supports the following levels, ordered by severity:
 
 [[observed-events-logger]]
 Observed Events
-^^^^^^
+^^^^^^^^^^^^^^^
 
 * Possible all other events if the `logAllEvents` option is set to `true`.
 * `log`: Log a message to the console.
@@ -194,9 +194,9 @@ Methods
 
 * `makeFileInput`: This will return an `<input type="file">` element. It can be optionally modified (by passing a boolean parameter) and made invisible such that it can be easily styled with a wrapper element. Other attributes to be attached to the file input may also be passed in as properties in a JavaScript object. Boolean attributes must be paired with a boolean value. When one or more files are selected, they will be passed to the associated uploader instance. Groups are respected such that multiple files selected at once are all passed to the uploader in a single `add` event.
 
-[[created-events-file-input]]
+[[observed-events-file-input]]
 Observed Events
-^^^^^^
+^^^^^^^^^^^^^^^
 
 * `add`: Add one or more selected files to the library.
 
@@ -215,7 +215,7 @@ Methods
 
 [[created-events-dropped-files]]
 Created Events
-^^^^^^
+^^^^^^^^^^^^^^
 
 * `add`: Add one or more dropped files to the library.
 * `dragOver`: Triggered when an item is dragged over one of the drop zones.
@@ -237,7 +237,7 @@ Methods
 
 [[created-events-paste]]
 Created Events
-^^^^^^
+^^^^^^^^^^^^^^
 
 * `filePasted`: Triggered when a file is pasted into one of the watched elements.
 
@@ -250,7 +250,7 @@ This module converts added `<canvas>` elements to `Blob` objects when an attempt
 
 [[observed-events-canvas]]
 Observed Events
-^^^^^^
+^^^^^^^^^^^^^^^
 
 * `add`: Add one or more `<canvas>` elements. These are converted to `Blob` objects for lower-level modules.
 
@@ -263,7 +263,7 @@ This is another passive module (similar to the `<canvas>` module) that converts 
 
 [[observed-events-canvas]]
 Observed Events
-^^^^^^
+^^^^^^^^^^^^^^^
 
 * `add`: Add one or more `ArrayBuffer` objects. These are converted to `Blob` objects for lower-level modules.
 
