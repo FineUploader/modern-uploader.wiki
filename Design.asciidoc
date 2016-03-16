@@ -24,7 +24,7 @@ Methods
 
 [[observed-events]]
 Observed Events
-~~~~~~
+~~~~~~~~~~~~~~~
 
 * `add`: Add one or more items. The type of object is not important to the core library. Other modules will focus on handling one or more specific types of objects.
 * `remove`: Remove one or more items.
@@ -33,7 +33,7 @@ Observed Events
 
 [[created-events]]
 Created Events
-~~~~~~
+~~~~~~~~~~~~~~
 
 * `added`: Triggered after one or more items are successfully added. Items added at once via the `add` method are groups together in one event.
 * `removed`: Triggered after one or more items are successfully removed.
