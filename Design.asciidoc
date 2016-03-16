@@ -306,7 +306,7 @@ Created Events
 * `progress`: Triggered periodically as an item is uploading.
 * `upload`: Triggered before an upload request is sent. A configuration object containing the destination endpoint, custom headers, the desired request method, custom request parameters, the parameter name for the file itself, a boolean indicating whether this will be multipart encoded or not, and the chunk size is expected from an event handler.
 * `uploading`: Triggered just after an upload request has been sent.
-* `uploadChunk`: Triggered just before a chunk request is sent to the endpoint.
+* `uploadChunk`: Triggered just before a chunk request is sent to the endpoint. Each chunk can be diverted to an a different endpoint. Parameters & headers can also be set per-chunk. All of this can be accomplished by returning an object with appropriate properties when handling this event.
 * `uploadSuccess`: Triggered when an upload request completes favorably.
 * `uploadFailure`: Triggered when an upload request has failed.
 * `canceled`: Triggered after an item has been cancelled.
@@ -330,7 +330,26 @@ The maximum allowable number of concurrent HTTP requests (the `maxRequests` opti
 S3 uploader
 ~~~~~~~~~~~
 
-TODO
+Sends `Blob` objects to an S3 bucket. To accomplish this, an available uploader module is used to send the actual `Blob`.
+
+[[observed-events-chunk-uploader]]
+Observed Events
+^^^^^^^^^^^^^^^
+
+* `upload`: When an `upload` event is encountered for a non-chunked item, appropriate header and params are returned to initiate an HTML Form POST upload. The request must be multipart encoded, consistent with a `<form>` submission. For a chunked item, the Multipart Upload API must be used, which means an initiate multipart upload request must be sent before the upload starts. In either case, a signature request must also be sent to the signature server _first_. This signature is used to construct the appropriate headers and parameters sent with the initiate request _or_ the upload POST request. Acceptable configuration includes the signature version number (2 or 4), along with the bucket URL (endpoint), access key, the s3 object key, the AWS region, the acl, and headers/endpoint for the signature request.
+* `uploadChunk`: Before each chunk is uploaded, a request must be sent to the provided signature server. This signature is then used to influence the headers sent with the chunked upload request. Acceptable configuration includes the headers/endpoint for the signature request.
+
+[[one-time-configuration]]
+One-time configuration
+^^^^^^^^^^^^^^^^^^^^^^
+
+[source,javascript]
+----
+s3Uploader: {
+   clockDrift: 0
+}
+----
+
 
 [[azure-uploader]]
 Azure uploader
