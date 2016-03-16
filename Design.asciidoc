@@ -6,7 +6,7 @@ toc::[]
 Modern Uploader will be composed of two pieces: the core uploader, and a variable number of modular plugins (both custom and internally developed) that provide functionality above and beyond the core library. Among the core library and other plugin modules, the library will be entirely controlled by an extensible API and/or and extensible events system. The core library will provide some events and methods. Plugins can extend or override core events and methods, and even events and methods provided by lower-level plugins.
 
 
-[[the-event-object]]
+[[events--the-event-object]]
 Events & the `Event` object
 ---------------------------
 
