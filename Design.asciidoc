@@ -115,8 +115,8 @@ Observed Events
 * `cancel`: Stop a file that is in progress or waiting to be uploaded.
 * `cancelAll`: Prevent all files from being uploaded.
 * `queue`: Adds an item to the upload queue. Once an available connection is free, a request will be sent to the appropriate endpoint. A failed item may be re-queued for a new upload attempt using this
-method.
-* `queueAll`: Adds all valid items to the upload queue. Once an available connection is free, a request will be sent to the appropriate endpoint for each item. A failed item may be re-queued for a new upload attempt using this method.
+event.
+* `queueAll`: Adds all valid items to the upload queue. Once an available connection is free, a request will be sent to the appropriate endpoint for each item. A failed item may be re-queued for a new upload attempt using this event.
 
 [[created-events-base-uploader]]
 Created Events
@@ -287,7 +287,44 @@ Observed Events
 Chunk uploader
 ~~~~~~~~~~~~~~
 
-TODO
+Takes an added `Blob` and breaks it into smaller chunks, which are uploaded instead of the added `Blob`. This module conflicts with the "base uploader" module, and the two should not exist together in the same modern uploader instance. In other words, choose the base uploader module _or_ this chunk uploader module, but not both.
+
+[[observed-events-chunk-uploader]]
+Observed Events
+^^^^^^^^^^^^^^^
+
+* `add`: Potentially queue this file or files for upload. Expected configuration includes a boolean indicating if this item or items should be immediately queued or not.
+* `cancel`: Stop a file that is in progress or waiting to be uploaded.
+* `cancelAll`: Prevent all files from being uploaded.
+* `queue`: Adds an item to the upload queue. Once an available connection is free, the file will be uploaded, chunk by chunk. A failed item may be re-queued for a new upload attempt using this event. The upload will be resumed with the last failed chunk, but the upload can be restarted with the first chunk using a passed `resetChunks` configuration option.
+* `queueAll`: Adds all valid items to the upload queue. Once an available connection is free, a request will be sent to the appropriate endpoint for each item for each chunk. A failed item may be re-queued for a new upload attempt using this event.
+
+[[created-events-chunk-uploader]]
+Created Events
+^^^^^^^^^^^^^^
+
+* `progress`: Triggered periodically as an item is uploading.
+* `upload`: Triggered before an upload request is sent. A configuration object containing the destination endpoint, custom headers, the desired request method, custom request parameters, the parameter name for the file itself, a boolean indicating whether this will be multipart encoded or not, and the chunk size is expected from an event handler.
+* `uploading`: Triggered just after an upload request has been sent.
+* `uploadChunk`: Triggered just before a chunk request is sent to the endpoint.
+* `uploadSuccess`: Triggered when an upload request completes favorably.
+* `uploadFailure`: Triggered when an upload request has failed.
+* `canceled`: Triggered after an item has been cancelled.
+* `queued` Triggered after an item is added to the uploads queue.
+
+
+[[one-time-configuration]]
+One-time configuration
+^^^^^^^^^^^^^^^^^^^^^^
+
+[source,javascript]
+----
+uploader: {
+   maxRequests: 3
+}
+----
+
+The maximum allowable number of concurrent HTTP requests (the `maxRequests` option) can be supplied as configuration to this plug-in by an `allModulesLoaded` event observer. The default value is described above.
 
 [[s3-uploader]]
 S3 uploader
