@@ -22,7 +22,7 @@ Each registered event handler will be passed an `Event` object with the followin
 - `cancelled` (read-only): `true` or `false`. 
 - `returnValue` (read-only): Data returned by previous handlers. 
 
-Handlers may return `false` to cancel the event, `null` or `undefined` to ignore the event, data needed by other plugins via an `Object`, or a `Promise` that will cancel the event on `reject` or provide a return value on `resolve`.
+Handlers may return `false` to cancel the event, `null` or `undefined` to ignore the event, data needed by other plugins via an `Object`, or a `Promise` that will cancel the event on `reject` or provide a return value on `resolve`. Any "item" associated with the event can be modified by including an `item` property with the modified item (`Blob`, `File`, etc) in the object returned by an event handler.
 
 [[core-library]]
 Core Library
