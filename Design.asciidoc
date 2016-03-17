@@ -351,12 +351,6 @@ s3Uploader: {
 ----
 
 
-[[azure-uploader]]
-Azure uploader
-~~~~~~~~~~~~~~
-
-TODO
-
 [[failed-upload-handler-automanual-retry]]
 Failed upload handler (auto/manual retry)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -399,17 +393,18 @@ UI w/ flexible templating
 
 TODO
 
+[[file-deleter]]
+File deleter
+~~~~~~~~~~~~
+
+TODO
+
 [[uploader-pauseresume]]
 Uploader pause/resume
 ~~~~~~~~~~~~~~~~~~~~~
 
 TODO
 
-[[file-deleter]]
-File deleter
-~~~~~~~~~~~~
-
-TODO
 
 [[filename-editor]]
 Filename editor
@@ -426,5 +421,11 @@ TODO
 [[initial-file-list-support]]
 Initial file list support
 ~~~~~~~~~~~~~~~~~~~~~~~~~
+
+TODO
+
+[[azure-uploader]]
+Azure uploader
+~~~~~~~~~~~~~~
 
 TODO
