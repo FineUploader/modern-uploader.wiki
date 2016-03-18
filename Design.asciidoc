@@ -34,7 +34,7 @@ The core library will provide the most basic low-level API methods and events. C
 Methods
 ~~~~~~~
 
-* A constructor function will accept an array of plugins to load. The order of these plugins is important, as it will dictate the order in which they are loaded.
+* A constructor function will accept an array of plugin instances to load. The order of these plugins is important, as it will dictate the order in which they are loaded.
 * `get`: Retrieve a specific item.
 * `getData`: Retrieve metadata for one or more items.
 * `on`: Register a listener for a specific event.
@@ -79,8 +79,7 @@ All plugins must meet the specifications outlined in this section.
 Methods
 ^^^^^^^
 
-* Each plugin must support a constructor function, such that an instance of the plugin can be created by called `new SomePlugin()`.
-* `load`: Called by the core module to initialize the plugin. Plugin may return nothing (`undefined`/`null`) to indicate success, or `false` to indicate failure. A `Promise` may also be returned.
+* `load`: Called by the core module to initialize the plugin. Plugin may return nothing (`undefined`/`null`) to indicate success, or `throw` an `Error` to indicate failure. A `Promise` may also be returned and `resolve`d or `reject`ed to indicate success/failure as well.
 
 [[properties]]
 Properties
