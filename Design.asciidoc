@@ -12,9 +12,7 @@ Events & the `Event` object
 
 Events are a critical component of Modern Uploader. Most tasks are accomplished through events. Modules will observe and create events to accomplish a variety of tasks. Modules are registered in a specific order. Events bubble through these modules, starting with the last registered event handler, and ending with the first handler. Any module can cancel the operation associated with an event or mutate the data passed to subsequent modules. 
 
-Each module that receives an event can influence the return value passed to previous/lower-level plugins or cancel the operation associated with the event. Each module will be able to determine if the event has been cancelled before taking further action to influence the return value passed to the previous module.
-
-Configuration will be provided as a response to events. Initial one-time configuration is to be provided by responding to the plugin's `moduleLoaded` event, and dynamic configuration will be returned in response to other more specific events.
+Each module that receives an event can influence the return value passed to previous/lower-level plugins or cancel the operation associated with the event. Each module will be able to determine if the event has been cancelled before taking further action to influence the return value passed to the previous module. Dynamic configuration will be provided as a response to events.
 
 Each registered event handler will be passed an `Event` object with the following properties: 
 
@@ -60,7 +58,7 @@ Created Events
 * `afterReset`: Triggered after the library is successfully reset.
 * `updatedData`: Triggered after data associated with one or more items
 has been updated.
-* `allModulesLoaded`: Triggered when all plugins/modules (including the core library) are ready to be used. Any one-time configuration items specific to each module can be returned in response to this event. Configuration should be contained in a single object, and per-plugin configuration should be namespaced under a property that matches that plugin's name.
+* `allModulesLoaded`: Triggered when all plugins/modules (including the core library) are ready to be used.
 
 
 [[extending-the-core-library-with-plugins]]
@@ -78,7 +76,7 @@ All plugins must meet the specifications outlined in this section.
 [[methods-plugins]]
 Methods
 ^^^^^^^
-
+* `constructor`: Any one-time configuration items specific to each module can be passed when constructing the plug-in instance. Configuration should be contained in a single object.
 * `load`: Called by the core module to initialize the plugin. Plugin may return nothing (`undefined`/`null`) to indicate success, or `throw` an `Error` to indicate failure. A `Promise` may also be returned and `resolve`d or `reject`ed to indicate success/failure as well.
 
 [[properties]]
@@ -130,13 +128,13 @@ Created Events
 * `queued` Triggered after an item is added to the uploads queue.
 
 
-[[one-time-configuration]]
-One-time configuration
-^^^^^^^^^^^^^^^^^^^^^^
+[[constructor-configuration]]
+Constructor configuration
+^^^^^^^^^^^^^^^^^^^^^^^^^
 
 [source,javascript]
 ----
-uploader: {
+{
    maxRequests: 3
 }
 ----
@@ -164,13 +162,14 @@ Observed Events
 * Possible all other events if the `logAllEvents` option is set to `true`.
 * `log`: Log a message to the console.
 
-[[one-time-configuration-logger]]
-One-time configuration
-^^^^^^^^^^^^^^^^^^^^^^
+
+[[constructor-configuration-logger]]
+Constructor configuration
+^^^^^^^^^^^^^^^^^^^^^^^^^
 
 [source,javascript]
 ----
-logger: {
+{
    logAllEvents: false, // true to log all triggered events at debug level
    minimumLevel: 'info', // null to disable logging entirely
    pluginInfo: true, // include information about the associated plug-in in the message
@@ -312,13 +311,14 @@ Created Events
 * `queued` Triggered after an item is added to the uploads queue.
 
 
-[[one-time-configuration]]
-One-time configuration
-^^^^^^^^^^^^^^^^^^^^^^
+
+[[constructor-configuration-chunk-uploader]]
+Constructor configuration
+^^^^^^^^^^^^^^^^^^^^^^^^^
 
 [source,javascript]
 ----
-uploader: {
+{
    maxRequests: 3
 }
 ----
@@ -331,20 +331,21 @@ S3 uploader
 
 Sends `Blob` objects to an S3 bucket. To accomplish this, an available uploader module is used to send the actual `Blob`.
 
-[[observed-events-chunk-uploader]]
+[[observed-events-s3-uploader]]
 Observed Events
 ^^^^^^^^^^^^^^^
 
 * `upload`: When an `upload` event is encountered for a non-chunked item, appropriate header and params are returned to initiate an HTML Form POST upload. The request must be multipart encoded, consistent with a `<form>` submission. For a chunked item, the Multipart Upload API must be used, which means an initiate multipart upload request must be sent before the upload starts. In either case, a signature request must also be sent to the signature server _first_. This signature is used to construct the appropriate headers and parameters sent with the initiate request _or_ the upload POST request. Acceptable configuration includes the signature version number (2 or 4), along with the bucket URL (endpoint), access key, the s3 object key, the AWS region, the acl, and headers/endpoint for the signature request.
 * `uploadChunk`: Before each chunk is uploaded, a request must be sent to the provided signature server. This signature is then used to influence the headers sent with the chunked upload request. Acceptable configuration includes the headers/endpoint for the signature request.
 
-[[one-time-configuration]]
-One-time configuration
-^^^^^^^^^^^^^^^^^^^^^^
+
+[[constructor-configuration-s3-uploader]]
+Constructor configuration
+^^^^^^^^^^^^^^^^^^^^^^^^^
 
 [source,javascript]
 ----
-s3Uploader: {
+{
    clockDrift: 0
 }
 ----
