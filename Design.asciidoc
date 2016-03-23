@@ -3,16 +3,18 @@
 
 toc::[]
 
-Modern Uploader will be composed of two pieces: the core uploader, and a variable number of modular plugins (both custom and internally developed) that provide functionality above and beyond the core library. Among the core library and other plugin modules, the library will be entirely controlled by an extensible API and/or and extensible events system. The core library will provide some events and methods. Plugins can extend or override core events and methods, and even events and methods provided by lower-level plugins.
+Modern Uploader will be composed of two pieces: the core uploader, and a variable number of modular plugins (both custom and internally developed) that provide functionality above and beyond the core library. Among the core library and other plugin modules, the library will be entirely controlled by an extensible API and/or and extensible events system. The core library will provide some events and methods. Plugins can extend or override core events and even events provided by lower-level plugins.
 
 
 [[events--the-event-object]]
 Events & the `Event` object
 ---------------------------
 
-Events are a critical component of Modern Uploader. Most tasks are accomplished through events. Modules will observe and create events to accomplish a variety of tasks. Modules are registered in a specific order. Events bubble through these modules, starting with the last registered event handler, and ending with the first handler. Any module can cancel the operation associated with an event or mutate the data passed to subsequent modules. 
+Events are a critical component of Modern Uploader. Most tasks are accomplished through events. Modules will observe and create events to accomplish a variety of tasks. Modules are registered in a specific order. Events bubble through these modules, starting with the last registered event handler, and ending with the first handler. Any module will have the opportunity to cancel actionable events or mutate the data passed by actionable event handlers to subsequent modules during the even bubbling phase. 
 
-Each module that receives an event can influence the return value passed to previous/lower-level plugins or cancel the operation associated with the event. Each module will be able to determine if the event has been cancelled before taking further action to influence the return value passed to the previous module. Dynamic configuration will be provided as a response to events.
+An example of an actionable event is "remove", which informs all modules that an item is about to be removed from the system. A module observing this event can prevent the item from being removed. But once the event has completed the bubbling phase and has visited all registered event listeners, the item will be removed and a "removed" event will be subsequently sent out to the system. This "removed" event is informational and not actionable.
+
+Each module that receives an event can also influence the return value passed to previous/lower-level plugins during the bubbling phase. Each module will be able to determine if the event has been cancelled before taking further action to influence the return value passed to the previous module. Dynamic configuration can be provided as a response to events.
 
 Each registered event handler will be passed an `Event` object with the following properties: 
 
@@ -20,7 +22,7 @@ Each registered event handler will be passed an `Event` object with the followin
 - `cancelled` (read-only): `true` or `false`. 
 - `returnValue` (read-only): Data returned by previous handlers. 
 
-Handlers may return `false` to cancel the event, `null` or `undefined` to ignore the event, data needed by other plugins via an `Object`, or a `Promise` that will cancel the event on `reject` or provide a return value on `resolve`. Any "item" associated with the event can be modified by including an `item` property with the modified item (`Blob`, `File`, etc) in the object returned by an event handler.
+Handlers may return `false` to cancel the event, `null` or `undefined` to ignore the event, data needed by other plugins via an `Object`, or a `Promise` that will cancel the event on `reject` or provide a return value on `resolve`. Any "item" associated with the event can be modified by including an `item` property with the modified item (`Blob`, `File`, etc) in the object returned by an event handler. Other events will follow similar conventions to allow modules handling the event to influence values associated with the module that triggered the original event.
 
 [[core-library]]
 Core Library
