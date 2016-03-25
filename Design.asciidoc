@@ -18,9 +18,10 @@ Each module that receives an event can also influence the return value passed to
 
 Each registered event handler will be passed an `Event` object with the following properties: 
 
-- `type` (read-only): The event name. 
 - `cancelled` (read-only): `true` or `false`. 
+- `informational` (read-only): `true` or `false`. Indicates if the event is actionable, or purely triggered to provide information.
 - `returnValue` (read-only): Data returned by previous handlers. 
+- `type` (read-only): The event name. 
 
 Handlers may return `false` to cancel the event, `null` or `undefined` to ignore the event, data needed by other plugins via an `Object`, or a `Promise` that will cancel the event on `reject` or provide a return value on `resolve`. Any "item" associated with the event can be modified by including an `item` property with the modified item (`Blob`, `File`, etc) in the object returned by an event handler. Other events will follow similar conventions to allow modules handling the event to influence values associated with the module that triggered the original event.
 
