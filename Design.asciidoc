@@ -125,6 +125,7 @@ Created Events
 * `progress`: Triggered periodically as an item is uploading.
 * `upload`: Triggered before an upload request is sent. A configuration object containing the destination endpoint, custom headers, the desired request method, custom request parameters, the parameter name for the file itself and a boolean indicating whether this will be multipart encoded or not is expected from an event handler.
 * `uploading`: Triggered just after an upload request has been sent.
+* `uploadRequestComplete`: Triggered after the request has completed. This does not necessarily indicate success or failure. It provides an opportunity for interested listeners to observe the response and let custom logic determine the outcome of the request.
 * `uploadSuccess`: Triggered when an upload request completes favorably.
 * `uploadFailure`: Triggered when an upload request has failed.
 * `canceled`: Triggered after an item has been cancelled.
@@ -308,8 +309,11 @@ Created Events
 * `upload`: Triggered before an upload request is sent. A configuration object containing the destination endpoint, custom headers, the desired request method, custom request parameters, the parameter name for the file itself, a boolean indicating whether this will be multipart encoded or not, and the chunk size is expected from an event handler.
 * `uploading`: Triggered just after an upload request has been sent.
 * `uploadChunk`: Triggered just before a chunk request is sent to the endpoint. Each chunk can be diverted to an a different endpoint. Parameters & headers can also be set per-chunk. All of this can be accomplished by returning an object with appropriate properties when handling this event.
-* `uploadSuccess`: Triggered when an upload request completes favorably.
-* `uploadFailure`: Triggered when an upload request has failed.
+* `uploadChunkRequestComplete`: Triggered after the request has completed. This does not necessarily indicate success or failure. It provides an opportunity for interested listeners to observe the response and let custom logic determine the outcome of the request.
+* `uploadChunkSuccess`: Triggered when a chunk has uploaded successfully.
+* `uploadSuccess`: Triggered when an entire item upload completes favorably.
+* `uploadChunkFailure`: Triggered when a chunk upload request has failed.
+* `uploadFailure`: Triggered when an upload request has failed. This will always follow an `uploadChunkFailure`. It exists to offer parity with the base uploader plugin's event offerings.
 * `canceled`: Triggered after an item has been cancelled.
 * `queued` Triggered after an item is added to the uploads queue.
 
