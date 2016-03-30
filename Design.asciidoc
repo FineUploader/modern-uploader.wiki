@@ -37,8 +37,7 @@ Methods
 
 * A constructor function will accept an array of plugin instances to load. The order of these plugins is important, as it will dictate the order in which they are loaded.
 * `fire`: Fire an event to all other registered listeners.
-* `get`: Retrieve a specific item.
-* `getData`: Retrieve metadata for one or more items.
+* `get`: Retrieve one or more item entries. Each item entry includes the item along with any associated metadata.
 * `on`: Register a listener for a specific event.
 * `onAll`: Register a listener for all events.
 
