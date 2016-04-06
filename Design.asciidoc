@@ -58,7 +58,7 @@ Created Events
 * `added`: Triggered after one or more items are successfully added. Items added at once via the `add` method are grouped together in one event.
 * `destroyedItem`: Triggered after an item has been destroyed.
 * `removed`: Triggered after one or more items are successfully removed.
-* `afterReset`: Triggered after the library is successfully reset.
+* `resetComplete`: Triggered after the library is successfully reset.
 * `updatedData`: Triggered after data associated with one or more items
 has been updated.
 * `allModulesLoaded`: Triggered when all plugins/modules (including the core library) are ready to be used.
