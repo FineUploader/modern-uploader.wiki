@@ -55,7 +55,7 @@ Observed Events
 Created Events
 ~~~~~~~~~~~~~~
 
-* `added`: Triggered after one or more items are successfully added. Items added at once via the `add` method are groups together in one event.
+* `added`: Triggered after one or more items are successfully added. Items added at once via the `add` method are grouped together in one event.
 * `destroyedItem`: Triggered after an item has been destroyed.
 * `removed`: Triggered after one or more items are successfully removed.
 * `afterReset`: Triggered after the library is successfully reset.
