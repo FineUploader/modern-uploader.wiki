@@ -92,8 +92,8 @@ These should probably be implemented as https://developer.mozilla.org/en-US/docs
 - `version`: Plugin version.
 
 
-[[initial-plugins]]
-Initial Plugins
+[[initial-plug-ins]]
+Initial Plug-ins
 ---------------
 
 While custom plugins can be developed for Modern Uploader (and this will be strongly encouraged), a set of critical internally-developed and maintained plugins will accompany the core library. Each of these "base" plugins will focus on a specific feature.
