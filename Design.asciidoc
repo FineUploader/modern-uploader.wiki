@@ -64,7 +64,7 @@ has been updated.
 * `allModulesLoaded`: Triggered when all plugins/modules (including the core library) are ready to be used.
 
 
-[[extending-the-library-with-plugins]]
+[[extending-the-library-with-plug-ins]]
 Extending the library with plug-ins
 ------------------------------------
 
