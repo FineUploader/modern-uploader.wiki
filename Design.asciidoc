@@ -65,8 +65,8 @@ has been updated.
 
 
 [[extending-the-core-library-with-plugins]]
-Extending the Core Library With Plugins
----------------------------------------
+Extending the library with plug-ins
+------------------------------------
 
 As you can see by the list below, most of the features present in Fine Uploader will be implemented as Modern Uploader plugins. This dogfooding will not only strengthen Modern Uploader's plugin architecture, but will also provide a great number of examples for 3rd-party Modern Uploader plugin developers. Developing a custom plugin to suit your application's specific uploading needs will be as easy as possible.
 
