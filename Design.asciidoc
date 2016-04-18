@@ -46,20 +46,18 @@ Observed Events
 ~~~~~~~~~~~~~~~
 
 * `add`: Add one or more items. The type of object is not important to the core library. Other modules will focus on handling one or more specific types of objects.
-* `destroyItem`: Set the content of an associated item to `null`. This does not affect the item's metadata, which is how it differs from `remove`. This may be used to allow a large item to be garbage-collected by the browser when it is no longer needed.
 * `remove`: Remove one or more items.
 * `reset`: Reset the library.
-* `updateData`: Update data associated with one or more items.
+* `update`: Update data associated with one or more items.
 
 [[created-events]]
 Created Events
 ~~~~~~~~~~~~~~
 
 * `added`: Triggered after one or more items are successfully added. Items added at once via the `add` method are grouped together in one event.
-* `destroyedItem`: Triggered after an item has been destroyed.
 * `removed`: Triggered after one or more items are successfully removed.
 * `resetComplete`: Triggered after the library is successfully reset.
-* `updatedData`: Triggered after data associated with one or more items
+* `updated`: Triggered after data associated with one or more items
 has been updated.
 * `allModulesLoaded`: Triggered when all plugins/modules (including the core library) are ready to be used.
 
@@ -281,7 +279,7 @@ Observed Events
 ^^^^^^^^^^^^^^^
 
 * `added`: An original `Blob` has been added. One or more "templates" for a `Blob` will be added to the uploader via an `add` event. These templates will represent a scaled `Blob` which, on `upload` will be transformed into a scaled version of the original `Blob` just before the upload request is sent. See the uploader module for more information regarding `Blob` templates. Accepts configuration that sets the quality, size, and type (JPEG/PNG) of the scaled images, as well as booleans to determine if the EXIF data from the original image will be transferred to the scaled `Blob` objects, and if the scaled images will be re-oriented according to EXIF data.
-* `uploadSuccess`: Destroys the associated created scaled image `Blob` object. This is done to prevent memory exhaustion.
+* `uploadSuccess`: Destroys the associated created scaled image `Blob` object via an `updated` event. This is done to prevent memory exhaustion.
 * `uploadFailure`: Same as `uploadSuccess` logic.
 
 
