@@ -48,7 +48,7 @@ Observed Events
 * `add`: Add one or more items. The type of object is not important to the core library. Other modules will focus on handling one or more specific types of objects.
 * `remove`: Remove one or more items.
 * `reset`: Reset the library.
-* `update`: Update data associated with one or more items.
+* `update`: Update data associated with a specific item.
 
 [[created-events]]
 Created Events
