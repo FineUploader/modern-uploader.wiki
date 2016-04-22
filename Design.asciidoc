@@ -179,8 +179,6 @@ Constructor configuration
 }
 ----
 
-The a number of options can be supplied as configuration to this plug-in by an `allModulesLoaded` event observer. The default values are described above.
-
 
 [[file-input-support]]
 File input support
