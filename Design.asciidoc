@@ -131,6 +131,24 @@ Created Events
 * `queued` Triggered after an item is added to the uploads queue.
 
 
+[[http-request-handler]]
+HTTP Request Handler
+~~~~~~~~~~~~~
+
+Initiates HTTP requests for other plug-ins. 
+
+[[observed-events-http-request-handler]]
+Observed Events
+^^^^^^^^^^^^^^^
+
+TODO
+
+[[created-events-http-request-handler]]
+Created Events
+^^^^^^^^^^^^^^
+
+TODO
+
 [[constructor-configuration]]
 Constructor configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -141,8 +159,6 @@ Constructor configuration
    maxRequests: 3
 }
 ----
-
-The maximum allowable number of concurrent HTTP requests (the `maxRequests` option) can be supplied as configuration to this plug-in by an `allModulesLoaded` event observer. The default value is described above.
 
 
 [[message-logger]]
