@@ -132,10 +132,11 @@ Created Events
 
 
 [[http-request-handler]]
-Http request handler
+HTTP request handler
 ~~~~~~~~~~~~~
 
 Initiates HTTP requests for other plug-ins. 
+
 
 [[observed-events-http-request-handler]]
 Observed Events
@@ -149,7 +150,7 @@ Created Events
 
 TODO
 
-[[constructor-configuration]]
+[[constructor-configuration-http-request-handler]]
 Constructor configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
