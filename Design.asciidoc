@@ -135,20 +135,24 @@ Created Events
 HTTP request handler
 ~~~~~~~~~~~~~~~~~~~~
 
-Initiates HTTP requests for other plug-ins. 
+Initiates and manages HTTP requests and connections for other plug-ins. 
 
 
 [[observed-events-http-request-handler]]
 Observed Events
 ^^^^^^^^^^^^^^^
 
-TODO
+* `sendRequest`: Sends an HTTP request (or queues it if there are no free connections). Headers, body, method, url, and acceptable response codes may be supplied in the event `payload`. The returned promise will be resolved according to the request outcome. You may also instruct the plug-in to observe request progress events and rebroadcast them via the event system.
+
 
 [[created-events-http-request-handler]]
 Created Events
 ^^^^^^^^^^^^^^
 
-TODO
+* `progress`: Fired when a request publishes progress information, such as with a file upload.
+* `requestFail`: Fired when an HTTP request has failed.
+* `requestSuccess`: Fired when an HTTP request has succeeded.
+* `sentRequest`: Fired when an HTTP request has been sent.
 
 [[constructor-configuration-http-request-handler]]
 Constructor configuration
