@@ -3,9 +3,6 @@
 
 toc::[]
 
-TODO: 
-
-* Favor events instead of methods for plug-ins (to ensure plug-ins are not directly dependent on each other)
 
 Modern Uploader will be composed of two pieces: the core uploader, and a variable number of modular plugins (both custom and internally developed) that provide functionality above and beyond the core library. Among the core library and other plugin modules, the library will be entirely controlled by an extensible API and/or and extensible events system. The core library will provide some events and methods. Plugins can extend or override core events and even events provided by lower-level plugins.
 
@@ -190,18 +187,17 @@ File input support
 
 In order for users to select one or more files via a file chooser dialog, an `<input type="file">` _must_ be used. When this element is selected, the OS-specific dialog will open and the files selected by the user will be added to the instance of the library. This initial module will provide an API for creating file input elements that are wrapped such that they can be easily styled. A number of options/attributes can be specified on each individual file input to control behaviors such as multiple file selection. Furthermore, these file inputs will be monitored for changes. When one or more files are selected, they will be added by triggering an `add` event.
 
-[[methods-file-input]]
-Methods
-^^^^^^^
-
-* `makeFileInput`: This will return an `<input type="file">` element. It can be optionally modified (by passing a boolean parameter) and made invisible such that it can be easily styled with a wrapper element. Other attributes to be attached to the file input may also be passed in as properties in a JavaScript object. Boolean attributes must be paired with a boolean value. When one or more files are selected, they will be passed to the associated uploader instance. Groups are respected such that multiple files selected at once are all passed to the uploader in a single `add` event.
-
 [[observed-events-file-input]]
 Observed Events
 ^^^^^^^^^^^^^^^
 
-* `add`: Add one or more selected files to the library.
+* `makeFileInput`: The `result` of this event will be set to an `<input type="file">` element. It can be made invisible by including an appropriate payload property such that it can be easily styled with a wrapper element. Other attributes to be attached to the file input may also be passed in as properties in a JavaScript object on the event `payload`. Boolean attributes must be paired with a boolean value. When one or more files are selected, they will be passed to the associated uploader instance via an "add" event. Groups are respected such that multiple files selected at once are all passed to the uploader in a single `add` event.
 
+[[created-events-file-input]]
+Created Events
+^^^^^^^^^^^^^^
+
+* `add`: Add one or more selected files to the library.
 
 [[dropped-filefolder-support]]
 Dropped file/folder support
@@ -209,11 +205,11 @@ Dropped file/folder support
 
 Accepts an element which is then monitored for dropped files. Multiple elements can be monitored - 1 per API call.
 
-[[methods-dropped-files]]
-Methods
-^^^^^^^
+[[observed-events-dropped-files]]
+Observed Events
+^^^^^^^^^^^^^^^
 
-* `makeDropZone`: Accepts an HTML element to monitor for drop events. Optionally handles dropped folders as well (where supported). Each dropped file is added to the uploader. Groups are respected as well, like the file input module.
+* `makeDropZone`: Accepts an HTML element to monitor for drop events (attached to the event `payload`). Optionally handles dropped folders as well (where supported). Each dropped file is added to the uploader by firing an "add" event. Groups are respected as well, like the file input module.
 
 [[created-events-dropped-files]]
 Created Events
@@ -231,16 +227,17 @@ Paste to upload support
 
 Accepts an element which is then monitored for pasted files. Multiple elements can be monitored - 1 per API call.
 
-[[methods-paste]]
-Methods
-^^^^^^^
+[[observed-events-paste]]
+Observed Events
+^^^^^^^^^^^^^^
 
-* `watchForPastedFiles`: Accepts an HTML element to monitor for paste events. Each pasted file is added to the uploader. Groups are respected as well.
+* `watchForPastedFiles`: Accepts an HTML element to monitor for paste events (included in the event `payload`). Each pasted file is added to the uploader via an "add" event. Groups are respected as well.
 
 [[created-events-paste]]
 Created Events
 ^^^^^^^^^^^^^^
 
+* `add`: Add one or more dropped files to the library.
 * `filePasted`: Triggered when a file is pasted into one of the watched elements.
 
 
