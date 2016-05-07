@@ -132,7 +132,7 @@ Created Events
 
 
 [[http-request-handler]]
-HTTP Request Handler
+HTTP request handler
 ~~~~~~~~~~~~~
 
 Initiates HTTP requests for other plug-ins. 
